@@ -8,7 +8,7 @@ import {
 	View,
 } from 'react-native';
 
-const catyegories = () => {
+const categories = () => {
 	return (
 		<View>
 			<TouchableOpacity style={styles.addCategoryBtn}>
@@ -28,7 +28,7 @@ const catyegories = () => {
 	);
 };
 
-export default catyegories;
+export default categories;
 
 const styles = StyleSheet.create({
 	addCategoryBtn: {
