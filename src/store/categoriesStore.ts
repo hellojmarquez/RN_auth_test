@@ -2,7 +2,7 @@ import { create } from 'zustand';
 type MODAL = {
 	front: string;
 	back: string;
-	details: object;
+	details: Record<string, unknown>;
 };
 
 type CategoriesState = {

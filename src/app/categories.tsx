@@ -12,15 +12,30 @@ import {
 
 const categories = () => {
 	const [openModal, setOpenModal] = useState(false);
+	const [front, setFront] = useState('');
+	const [back, setBack] = useState('');
+	const [details, setDetails] = useState('');
 	const { data, modalLoading, modalError, addCategory } = useCategoriesStore();
 	const handleModal = () => {
 		setOpenModal(!openModal);
+	};
+	const handleAdd = () => {
+		if (!front.trim() || !back.trim() || !details.trim()) {
+			return alert('faltan campos');
+		}
+		addCategory({ front, back, details: { details } });
+		setFront('');
+		setBack('');
+		setDetails('');
+		alert('bien');
+		handleModal();
 	};
 	return (
 		<View>
 			<TouchableOpacity style={styles.addCategoryBtn} onPress={handleModal}>
 				<Ionicons name="open" size={25} color="#ffffff" />
 			</TouchableOpacity>
+
 			<TouchableOpacity style={styles.blueBtn}>
 				<Ionicons name="add" size={25} color="#ffffff" />
 				<Text style={{ color: '#ffffff' }}>Choose new</Text>
@@ -31,10 +46,22 @@ const categories = () => {
 					<Ionicons name="close" size={25} color="#1d1d1d" />
 				</TouchableOpacity>
 				<Text style={styles.modatTitle}>Add item</Text>
-				<TextInput style={styles.modalInput} placeholder="Front" />
-				<TextInput style={styles.modalInput} placeholder="Back" />
-				<TextInput style={styles.modalInput} placeholder="Details" />
-				<TouchableOpacity style={styles.blueBtn}>
+				<TextInput
+					onChangeText={value => setFront(value)}
+					style={styles.modalInput}
+					placeholder="Front"
+				/>
+				<TextInput
+					onChangeText={value => setBack(value)}
+					style={styles.modalInput}
+					placeholder="Back"
+				/>
+				<TextInput
+					onChangeText={value => setDetails(value)}
+					style={styles.modalInput}
+					placeholder="Details"
+				/>
+				<TouchableOpacity onPress={handleAdd} style={styles.blueBtn}>
 					<Ionicons name="add" size={25} color="#ffffff" />
 					<Text style={{ color: '#ffffff' }}>Add</Text>
 				</TouchableOpacity>
