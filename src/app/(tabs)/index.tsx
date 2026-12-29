@@ -1,5 +1,4 @@
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { Link } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +7,6 @@ export default function HomeScreen() {
 	return (
 		<SafeAreaView style={[styles.safeArea]}>
 			<StatusBar style="auto" />
-			<Link href="/categories">Leer más</Link>
 			<Text>Hola</Text>
 		</SafeAreaView>
 	);
