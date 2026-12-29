@@ -35,7 +35,8 @@
       ],
       "expo-audio",
       "@react-native-vector-icons/ionicons",
-      "@react-native-vector-icons/material-icons"
+      "@react-native-vector-icons/material-icons",
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": true,
