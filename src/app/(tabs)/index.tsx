@@ -9,7 +9,6 @@ export default function HomeScreen() {
 		<SafeAreaView style={[styles.safeArea]}>
 			<StatusBar style="auto" />
 			<Link href="/categories">Leer más</Link>
-
 			<Text>Hola</Text>
 		</SafeAreaView>
 	);
