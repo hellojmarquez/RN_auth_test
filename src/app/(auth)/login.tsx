@@ -1,7 +1,21 @@
 import GoogleLogo from '@/components/ui/GoogleLogo';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { auth } from '../../api/db';
+
+GoogleSignin.configure({
+	webClientId: process.envEXPO_PUBLIC_GOOGLE_ID_WEB_CLIENT,
+});
 
 export default function Login() {
+	const LoginWithGoogle = async () => {
+		await GoogleSignin.hasPlayServices();
+		const result = await GoogleSignin.signIn();
+		if (result.type !== 'success') return;
+		const credentials = GoogleAuthProvider.credential(result.data.idToken);
+		await signInWithCredential(auth, credentials);
+	};
 	return (
 		<View
 			style={{
@@ -13,6 +27,7 @@ export default function Login() {
 			}}
 		>
 			<Pressable
+				onPress={LoginWithGoogle}
 				style={({ pressed }) => [
 					styles.button,
 					pressed && styles.buttonPressed,
