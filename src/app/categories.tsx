@@ -31,11 +31,31 @@ const categories = () => {
 		handleModal();
 	};
 	return (
-		<View>
+		<View style={{ padding: 20, gap: 10 }}>
 			<TouchableOpacity style={styles.addCategoryBtn} onPress={handleModal}>
 				<Ionicons name="open" size={25} color="#ffffff" />
 			</TouchableOpacity>
-
+			{data.length == 0 ? (
+				<Text
+					style={{
+						textAlign: 'center',
+						padding: 10,
+					}}
+				>
+					No hay datos
+				</Text>
+			) : (
+				<View style={{ gap: 5 }}>
+					{data.map((e, i) => (
+						<Text
+							style={{ backgroundColor: '#fff', padding: 10, borderRadius: 10 }}
+							key={i}
+						>
+							{e.front}
+						</Text>
+					))}
+				</View>
+			)}
 			<TouchableOpacity style={styles.blueBtn}>
 				<Ionicons name="add" size={25} color="#ffffff" />
 				<Text style={{ color: '#ffffff' }}>Choose new</Text>
